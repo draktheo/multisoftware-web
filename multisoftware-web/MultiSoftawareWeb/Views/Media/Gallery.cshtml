@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Media Gallery";
+    var media = ViewBag.Media as List<(string Name, string Url, string Type)>;
+}
+
+<h1>Media Gallery</h1>
+<p>Παρακάτω θα βρείτε δημόσια διαθέσιμο υλικό της εταιρείας.</p>
+
+<div class="row">
+    @foreach (var item in media)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                @if (item.Type == "image")
+                {
+                    <img src="@item.Url" class="card-img-top" alt="@item.Name" />
+                }
+                else if (item.Type == "video")
+                {
+                    <video class="card-img-top" controls>
+                        <source src="@item.Url" type="video/mp4" />
+                        Το βίντεο δεν υποστηρίζεται.
+                    </video>
+                }
+                <div class="card-body">
+                    <p class="card-text">@item.Name</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

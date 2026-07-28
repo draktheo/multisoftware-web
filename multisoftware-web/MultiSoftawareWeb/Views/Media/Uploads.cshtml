@@ -1,0 +1,46 @@
+﻿@model List<MultiSoftwareWeb.Models.MediaFile>
+
+@{
+    ViewData["Title"] = "Uploaded Media";
+}
+
+<h1 class="mb-4">Uploaded Media</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No files found</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card shadow-sm h-100">
+                    @if (item.Type == "image")
+                    {
+                        <img src="@item.Url" class="card-img-top" alt="@item.Name" />
+                    }
+                    else if (item.Type == "video")
+                    {
+                        <video class="card-img-top" controls>
+                            <source src="@item.Url" type="video/mp4" />
+                            Video is not supported
+                        </video>
+                    }
+                    else
+                    {
+                        <div class="card-body">
+                            <a href="@item.Url" target="_blank">Download: @item.Name</a>
+                        </div>
+                    }
+
+                    <div class="card-body">
+                        <p class="card-text">@item.Name</p>
+                        <small class="text-muted">Uploaded: @item.UploadedAt.ToString("g")</small>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

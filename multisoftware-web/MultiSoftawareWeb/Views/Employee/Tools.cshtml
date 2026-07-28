@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Employee Tools";
+}
+
+<h1 class="mb-4">Here you can see your Tools</h1>
+
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    <!-- Media Gallery -->
+    <div class="col">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">See uploaded data</h5>
+                <p class="card-text">Uploaded data from Admin</p>
+                <a href="/media/uploads" class="btn btn-primary">Take me there</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public API: Media -->
+    <div class="col">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">API: Media JSON</h5>
+                <p class="card-text">See the complete file list from the API</p>
+                <a href="/api/media" class="btn btn-primary" target="_blank">Take me there</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Status -->
+    <div class="col">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">API Status</h5>
+                <p class="card-text">See the basic info of the API</p>
+                <a href="/api/status" class="btn btn-primary" target="_blank">Take me there</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services-->
+    <div class="col">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">See the services</h5>
+                <p class="card-text">Company services</p>
+                <a href="/home/services" class="btn btn-primary">Take me there</a>
+            </div>
+        </div>
+    </div>
+
+    
+</div>

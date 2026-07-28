@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to the MultiSoftware Enterprice Official Website!</h1>
+    <p>
+        We provide scalable application development, secure data storage, global collaboration, and centralized
+        management leveraging the benefits of Azure services from the ground up.
+    </p>
+  
+    @{
+        var role = Context.Session.GetString("role");
+    }
+
+    @if (role == "Admin")
+    {
+        <p>Welcome Admin!</p>
+    }
+    else if (role == "Employee")
+    {
+        <p>Welcome Employee!</p>
+    }
+    else
+    {
+        <p></p>
+    }
+
+</div>

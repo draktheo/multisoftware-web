@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Log in";
+}
+
+<h1 class="mb-4">Log in as an...</h1>
+
+<form asp-action="LoginAsAdmin" method="post">
+    <button type="submit" class="btn btn-dark">Admin</button>
+</form>
+
+<form asp-action="LoginAsEmployee" method="post" class="mt-3">
+    <button type="submit" class="btn btn-dark">Employee</button>
+</form>
